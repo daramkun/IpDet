@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IpDet - Your IP Information</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      padding: 2.5rem 3rem;
+      max-width: 480px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .ip {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      word-break: break-all;
+      margin-bottom: 0.25rem;
+    }
+    .ip-version {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      background: #4f7df0;
+      border-radius: 999px;
+      padding: 0.1rem 0.55rem;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+      position: relative;
+      top: -4px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid #e8ecf0;
+      margin: 1.5rem 0;
+    }
+    .info-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #888;
+    }
+    .info-value {
+      font-size: 1rem;
+      color: #222;
+      font-weight: 500;
+    }
+    .info-value.unknown {
+      color: #aaa;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Your IP Address</h1>
+    <div class="ip">
+      {{ info.ip }}<span class="ip-version">IPv{{ info.ip_version }}</span>
+    </div>
+    <hr class="divider">
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="info-label">Country</span>
+        {% if info.country_code == "ZZ" %}
+          <span class="info-value unknown">Unknown</span>
+        {% else %}
+          <span class="info-value">{{ info.country_name }} ({{ info.country_code }})</span>
+        {% endif %}
+      </div>
+      <div class="info-row">
+        <span class="info-label">ASN</span>
+        {% if info.asn == 0 %}
+          <span class="info-value unknown">Unknown</span>
+        {% else %}
+          <span class="info-value">AS{{ info.asn }}</span>
+        {% endif %}
+      </div>
+      <div class="info-row">
+        <span class="info-label">Organization</span>
+        {% if info.organization == "Unknown" %}
+          <span class="info-value unknown">Unknown</span>
+        {% else %}
+          <span class="info-value">{{ info.organization }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>
